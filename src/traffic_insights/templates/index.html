@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Traffic Insights</h1>
+<p class="sub">{{ t("tagline") }}</p>
+<section class="card">
+  <h2>{{ t("weeks") }}</h2>
+  {% if entries %}
+  <ul class="plain">
+    {% for e in entries %}
+    <li>
+      <a href="{{ e.camera }}/{{ e.week }}/">{{ e.name or e.camera }} · {{ e.week }}</a>{% if e.thin %}<span class="badge">{{ t("thin_badge") }}</span>{% endif %}
+      <br><small>{{ e.from }} – {{ e.to }} · {% if e.typical is not none %}{{ t("mph", v=e.typical) }} · {% endif %}{% if e.availability is not none %}{{ t("availability", pct=pct(e.availability)) }}{% endif %}</small>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">{{ t("no_reports") }}</p>
+  {% endif %}
+</section>
+{% endblock %}

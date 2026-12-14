@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Traffic Insights{% endblock %}</title>
+<meta name="color-scheme" content="light dark">
+<style>
+:root { --bg: #F2F2F7; --card: #fff; --fg: #000; --muted: rgba(60,60,67,.78); --line: rgba(60,60,67,.2); --accent: #0066CC; }
+@media (prefers-color-scheme: dark) { :root { --bg: #000; --card: #1C1C1E; --fg: #fff; --muted: rgba(235,235,245,.65); --line: rgba(84,84,88,.65); --accent: #409CFF; } }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--fg); font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif; -webkit-font-smoothing: antialiased; }
+[data-lang="en"] [lang="zh-CN"], [data-lang="zh"] [lang="en"] { display: none; }
+header { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: .5px solid var(--line); }
+header a.brand { color: var(--fg); font-weight: 600; text-decoration: none; }
+.seg { margin-left: auto; display: flex; background: rgba(118,118,128,.12); border-radius: 8px; padding: 2px; }
+.seg button { border: 0; background: none; color: var(--fg); font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 6px; cursor: pointer; }
+.seg button.on { background: var(--card); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+main { max-width: 860px; margin: 0 auto; padding: 28px 20px 48px; }
+h1 { font-size: 30px; line-height: 1.15; letter-spacing: -.01em; }
+h2 { font-size: 19px; margin: 0 0 8px; }
+.sub { color: var(--muted); margin-top: 4px; }
+.card { background: var(--card); border-radius: 16px; padding: 18px 20px; margin-top: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+.grid .card { margin-top: 0; }
+.big { font-size: 28px; font-weight: 700; letter-spacing: -.01em; }
+.muted, small { color: var(--muted); }
+.notice { background: rgba(255,149,0,.14); border-radius: 12px; padding: 10px 14px; margin-top: 14px; }
+.badge { font-size: 12px; background: rgba(255,149,0,.18); border-radius: 99px; padding: 1px 8px; margin-left: 6px; }
+a { color: var(--accent); }
+ul.plain { list-style: none; }
+ul.plain li { padding: 10px 0; border-top: .5px solid var(--line); }
+ul.plain li:first-child { border-top: 0; }
+table { width: 100%; border-collapse: collapse; }
+td, th { text-align: left; padding: 6px 0; border-top: .5px solid var(--line); font-weight: 400; }
+th { color: var(--muted); border-top: 0; }
+figure svg { width: 100%; height: auto; display: block; margin-top: 6px; }
+figcaption { font-weight: 600; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 20px 32px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="{{ root }}">Traffic Insights</a>
+  <div class="seg" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="zh" lang="zh-CN" style="display:inline">中</button></div>
+</header>
+<main>
+{% block main %}{% endblock %}
+</main>
+<footer>
+  {{ t("about_text") }}
+  <br><a href="https://markyangl.github.io/traffic-watch/">Traffic Watch ↗</a> · <a href="https://github.com/MARKYangL/traffic-insights">{{ t("source") }}</a>
+</footer>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search).get("lang"), s = null;
+  try { s = localStorage.getItem("lang"); } catch (e) {}
+  var dev = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+  var lang = q === "en" || q === "zh" ? q : s === "en" || s === "zh" ? s : dev.indexOf("zh") === 0 ? "zh" : "en";
+  function set(l) {
+    document.documentElement.dataset.lang = l;
+    document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
+    document.querySelectorAll(".seg button").forEach(function (b) { b.classList.toggle("on", b.dataset.l === l); b.setAttribute("aria-pressed", b.dataset.l === l); });
+  }
+  set(lang);
+  document.querySelectorAll(".seg button").forEach(function (b) {
+    b.addEventListener("click", function () { set(b.dataset.l); try { localStorage.setItem("lang", b.dataset.l); } catch (e) {} });
+  });
+})();
+</script>
+</body>
+</html>

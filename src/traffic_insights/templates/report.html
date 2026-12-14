@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}{{ name }} · {{ r.week }} · Traffic Insights{% endblock %}
+{% block main %}
+<p><a href="{{ root }}">← {{ t("all_weeks") }}</a></p>
+<h1>{{ name }}</h1>
+<p class="sub">{% if r.camera.route %}{{ r.camera.route }}{% if r.camera.direction %} · {{ r.camera.direction }}{% endif %} · {% endif %}{{ t("week_range", week=r.week, **{"from": r["from"], "to": r.to}) }}</p>
+{% if r.thin %}<p class="notice">{{ t("thin", n=r.coverage.measured) }}</p>{% endif %}
+
+<div class="grid">
+  <section class="card">
+    <h2>{{ t("typical") }}</h2>
+    <div class="big">{{ speed(r.typical) }}</div>
+    <small>{{ t("typical_help") }} {% if r.typical.value is not none %}{{ t("windows_n", n=r.typical.windows) }}{% endif %}</small>
+  </section>
+  <section class="card">
+    <h2>{{ t("volume") }}</h2>
+    <div class="big">{{ volume(r.volume) }}</div>
+    {% if r.volume.value is not none %}<small>{{ t("windows_n", n=r.volume.windows) }}</small>{% endif %}
+  </section>
+  <section class="card">
+    <h2>{{ t("speeding") }}</h2>
+    <div class="big">{% if r.speeding.share is not none %}{{ pct(r.speeding.share, 1) }}{% else %}–{% endif %}</div>
+    <small>{% if r.speeding.share is not none %}{{ t("speeding_line", n=num(r.speeding.vehicles)) }}{% endif %}</small>
+  </section>
+</div>
+
+<section class="card">
+  <h2>{{ t("weekday") }} / {{ t("weekend") }}</h2>
+  <table>
+    <tr><td>{{ t("weekday") }}</td><td>{{ speed(r.weekdayWeekend.weekday) }}</td></tr>
+    <tr><td>{{ t("weekend") }}</td><td>{{ speed(r.weekdayWeekend.weekend) }}</td></tr>
+  </table>
+  {% if r.weekdayWeekend.note == "auto-calibration" %}<p class="notice">{{ t("note_auto") }}</p>{% endif %}
+</section>
+
+<section class="card">
+  <h2>{{ t("wow") }}</h2>
+  {% set w = r.weekOverWeek %}
+  <p>{% if w.status == "ok" %}{{ t("wow_ok", speed=signed(w.speedChange, " mph"), volume=signed(w.volumeChange, "/h")) }}{% elif w.status == "no-previous" %}{{ t("wow_no_previous") }}{% elif w.status == "method-changed" %}{{ t("wow_method") }}{% else %}{{ t("wow_not_enough") }}{% endif %}</p>
+</section>
+
+{% set any_hour = r.busiestHour or r.slowestHour %}
+{% if not any_hour %}<section class="card"><h2>{{ t("busiest") }} / {{ t("slowest_hour") }}</h2><p class="muted">{{ t("hours_empty") }}</p></section>{% else %}
+<div class="grid">
+  <section class="card">
+    <h2>{{ t("busiest") }}</h2>
+    <div class="big">{% if r.busiestHour %}{{ hour(r.busiestHour.hour) }}{% else %}–{% endif %}</div>
+    <small>{% if r.busiestHour %}{{ t("vph", v=num(r.busiestHour.volume)) }}{% endif %}</small>
+  </section>
+  <section class="card">
+    <h2>{{ t("slowest_hour") }}</h2>
+    <div class="big">{% if r.slowestHour %}{{ hour(r.slowestHour.hour) }}{% else %}–{% endif %}</div>
+    <small>{% if r.slowestHour %}{{ t("mph", v=r.slowestHour.speed) }}{% endif %}</small>
+  </section>
+</div>
+
+{% endif %}
+
+{% if any_hour %}
+<section class="card">
+  <figure><figcaption>{{ t("chart_speed") }}</figcaption>{{ chart_speed }}</figure>
+  <figure style="margin-top:14px"><figcaption>{{ t("chart_volume") }}</figcaption>{{ chart_volume }}</figure>
+  <small>{{ t("chart_note") }}</small>
+</section>
+{% endif %}
+
+<section class="card">
+  <h2>{{ t("slowest_windows") }}</h2>
+  {% if r.slowestWindows %}
+  <table>
+    <tr><th>{{ t("when") }}</th><th>{{ t("median_speed") }}</th></tr>
+    {% for s in r.slowestWindows %}<tr><td>{{ when(s.local) }}</td><td>{{ t("mph", v=s.p50) }}</td></tr>{% endfor %}
+  </table>
+  {% else %}<p class="muted">{{ t("none") }}</p>{% endif %}
+</section>
+
+<section class="card">
+  <h2>{{ t("coverage") }}</h2>
+  <p>{% if r.coverage.availability is not none %}{{ t("coverage_line", measured=r.coverage.measured, windows=r.coverage.windows, pct=pct(r.coverage.availability)) }}{% endif %}</p>
+  {% set skipped = r.coverage.skips.items() | selectattr(1) | list %}
+  {% if skipped %}<p>{{ t("not_measured") }} {% for k, n in skipped %}{{ t("skip_" ~ k) }} {{ n }}{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+  <p><small>{{ t("method_line", nn=r.coverage.detectors.nn, classic=r.coverage.detectors.classic, registry=r.coverage.calibrations.registry, auto=r.coverage.calibrations.auto) }}</small></p>
+  <p><a href="{{ root }}{{ json_path }}">{{ t("json") }}</a></p>
+</section>
+{% endblock %}
