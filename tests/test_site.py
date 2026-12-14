@@ -109,3 +109,29 @@ def test_speeding_line_does_not_repeat_the_share(built: tuple[Path, Path]) -> No
     html = page(out, "d7-301", "2026-W50")
     assert "of 26 vehicles" not in html
     assert "vehicles counted" in html
+
+
+def test_refuses_to_replace_a_folder_it_did_not_write(built: tuple[Path, Path], tmp_path: Path) -> None:
+    data, _ = built
+    precious = tmp_path / "precious"
+    precious.mkdir()
+    (precious / "notes.txt").write_text("keep me")
+    with pytest.raises(SystemExit):
+        render_site(data, precious)
+    assert (precious / "notes.txt").read_text() == "keep me"
+    render_site(data, tmp_path / "fresh")  # a new folder is fine
+    render_site(data, tmp_path / "fresh")  # and so is one it wrote before
+
+
+def test_speeding_with_too_few_windows_says_not_enough(built: tuple[Path, Path], tmp_path: Path) -> None:
+    import shutil
+
+    data, _ = built
+    copy = tmp_path / "data"
+    shutil.copytree(data, copy)
+    path = copy / "reports/d7-301/2026-W50.json"
+    r = json.loads(path.read_text())
+    r["speeding"] = {"share": None, "vehicles": 4, "windows": 2}
+    path.write_text(json.dumps(r))
+    render_site(copy, tmp_path / "out")
+    assert "Not enough data (2 windows)" in page(tmp_path / "out", "d7-301", "2026-W50")

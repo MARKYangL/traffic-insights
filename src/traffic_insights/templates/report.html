@@ -19,7 +19,7 @@
   </section>
   <section class="card">
     <h2>{{ t("speeding") }}</h2>
-    <div class="big">{% if r.speeding.share is not none %}{{ pct(r.speeding.share, 1) }}{% else %}–{% endif %}</div>
+    <div class="big">{% if r.speeding.share is not none %}{{ pct(r.speeding.share, 1) }}{% else %}{{ t("not_enough", n=r.speeding.windows) }}{% endif %}</div>
     <small>{% if r.speeding.share is not none %}{{ t("speeding_line", n=num(r.speeding.vehicles)) }}{% endif %}</small>
   </section>
 </div>

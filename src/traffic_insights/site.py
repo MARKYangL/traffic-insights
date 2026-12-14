@@ -80,9 +80,11 @@ def render_site(data: Path, out: Path) -> None:
     index_path = data / "reports" / "index.json"
     entries: list[dict[str, Any]] = json.loads(index_path.read_text()) if index_path.exists() else []
 
-    if out.exists():
+    if out.exists() and any(out.iterdir()):
+        if not (out / ".nojekyll").exists():
+            raise SystemExit(f"{out} is not empty and was not written by this tool: not replacing it")
         shutil.rmtree(out)
-    out.mkdir(parents=True)
+    out.mkdir(parents=True, exist_ok=True)
     (out / ".nojekyll").write_text("")
     (out / "index.html").write_text(env.get_template("index.html").render(entries=entries, root="./"))
 

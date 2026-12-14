@@ -24,7 +24,7 @@ Each report is published twice: as JSON (`reports/<camera>/<week>.json`, listed 
 
 ## How it runs
 
-- A GitHub Actions job runs every Monday at 10:23 UTC, after the Pacific Sunday has ended. It reads Traffic Watch's published data, builds last week's reports, commits them to the `data` branch (its history is the archive) and deploys the site to GitHub Pages.
+- A GitHub Actions job runs every Monday at 10:23 UTC, after the Pacific Sunday has ended. It reads Traffic Watch's published data, builds the reports of the last three complete weeks (so records that arrive late still reach their week), commits them to the `data` branch (its history is the archive) and deploys the site to GitHub Pages.
 - A report is rewritten only when that week's records change: each report stores a SHA-256 of its input records.
 - If any download fails, the run writes nothing.
 - The rules for which windows count match Traffic Watch exactly: a window is measured when its status is `ok`, its speeds are left out when flagged `few-vehicles` or `implausible`, and vehicles per hour are estimated from tracks.
@@ -42,7 +42,7 @@ python -m traffic_insights build --data out --backfill     # every complete week
 python -m traffic_insights site --data out --out _site     # the web pages
 ```
 
-`build` also takes `--last` (the last complete week) or `--week 2026-W50`, and `--source-dir` to read a local copy of the published files (the tests use `tests/fixtures/site`).
+`build` also takes `--last` (the last complete week and the two before it) or `--week 2026-W50`, and `--source-dir` to read a local copy of the published files (the tests use `tests/fixtures/site`).
 
 ## Layout
 

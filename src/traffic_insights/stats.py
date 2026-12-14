@@ -171,8 +171,11 @@ def build_report(
         "slowestHour": None if slowest is None else {"hour": slowest["hour"], "speed": slowest["speed"]["value"]},
         "weekOverWeek": week_over_week(typical, volume, detectors, previous),
         "speeding": {
-            "share": round(int(meas["speeding"].sum()) / vehicles, 3) if vehicles else None,
+            "share": round(int(meas["speeding"].sum()) / vehicles, 3)
+            if vehicles and n_measured >= MIN_WINDOWS
+            else None,
             "vehicles": vehicles,
+            "windows": n_measured,
         },
         "slowestWindows": [{"t": iso_utc(r.t), "local": local_label(r.t), "p50": r.p50} for r in slow],
         "detectorsTrusted": detectors,

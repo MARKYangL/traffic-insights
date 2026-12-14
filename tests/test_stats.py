@@ -119,8 +119,8 @@ def test_week_over_week() -> None:
 
 def test_speeding_share() -> None:
     recs = [rec(speeding=2, vehicles=100), rec(day=2, speeding=0, vehicles=100), skip("moved")]
-    assert report(recs)["speeding"] == {"share": 0.01, "vehicles": 200}
-    assert report([skip("moved")])["speeding"] == {"share": None, "vehicles": 0}
+    assert report(recs + [rec(day=3, speeding=0, vehicles=100)])["speeding"]["share"] == round(2 / 300, 3)
+    assert report([skip("moved")])["speeding"] == {"share": None, "vehicles": 0, "windows": 0}
 
 
 def test_slowest_windows() -> None:
@@ -152,3 +152,10 @@ def test_json_types_are_plain() -> None:
     import json
 
     json.dumps(report(ten()))  # no numpy types left
+
+
+def test_speeding_share_needs_three_windows() -> None:
+    two = [rec(speeding=1, vehicles=2), rec(day=2, speeding=0, vehicles=2)]
+    assert report(two)["speeding"] == {"share": None, "vehicles": 4, "windows": 2}
+    three = [*two, rec(day=3, speeding=0, vehicles=4)]
+    assert report(three)["speeding"] == {"share": 0.125, "vehicles": 8, "windows": 3}

@@ -30,7 +30,7 @@ def parser() -> argparse.ArgumentParser:
     b.add_argument("--data", type=Path, required=True, help="folder that holds reports/")
     which = b.add_mutually_exclusive_group(required=True)
     which.add_argument("--week", type=week_arg, help="one week, like 2026-W50")
-    which.add_argument("--last", action="store_true", help="the last complete week")
+    which.add_argument("--last", action="store_true", help="the last complete week and the two before it")
     which.add_argument("--backfill", action="store_true", help="every complete week the data covers")
     b.add_argument("--source-dir", type=Path, help="read a local copy of the published sites instead of the web")
     b.add_argument("--now", help=argparse.SUPPRESS)  # fixed clock for tests
@@ -45,7 +45,9 @@ def weeks_to_build(args: argparse.Namespace, summary: dict[str, Any], now: datet
     if args.week:
         return [args.week]
     if args.last:
-        return [last]
+        # the two weeks before as well: records that arrive late still reach their week's report
+        # (an unchanged week is left alone, so this costs only the downloads)
+        return [last.previous().previous(), last.previous(), last]
     days = sorted(summary.get("days") or [])
     if not days:
         return []

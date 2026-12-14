@@ -24,7 +24,7 @@
 
 ## 运行方式
 
-- GitHub Actions 每周一 10:23 UTC 运行，这时太平洋时间的周日已经结束。它读取 Traffic Watch 公开的数据，生成上一周的报告，提交到 `data` 分支（这个分支的历史就是存档），再把网站部署到 GitHub Pages。
+- GitHub Actions 每周一 10:23 UTC 运行，这时太平洋时间的周日已经结束。它读取 Traffic Watch 公开的数据，生成最近三个完整周的报告（这样晚到的记录也能进入对应那一周），提交到 `data` 分支（这个分支的历史就是存档），再把网站部署到 GitHub Pages。
 - 只有当某一周的原始记录变了，才会重新生成那一周的报告：每份报告都保存了输入记录的 SHA-256。
 - 任何一次下载失败，这次运行就什么都不写。
 - 哪些时段算数的规则和 Traffic Watch 完全一致：状态为 `ok` 的时段算测到；标记为 `few-vehicles` 或 `implausible` 的时段不参与车速统计；每小时车辆数按跟踪到的车辆估算。
@@ -42,7 +42,7 @@ python -m traffic_insights build --data out --backfill     # 用在线数据生�
 python -m traffic_insights site --data out --out _site     # 生成网页
 ```
 
-`build` 也可以用 `--last`（上一个完整周）或 `--week 2026-W50`，加上 `--source-dir` 可以读取本地的一份公开文件副本（测试用的是 `tests/fixtures/site`）。
+`build` 也可以用 `--last`（上一个完整周和它之前的两周）或 `--week 2026-W50`，加上 `--source-dir` 可以读取本地的一份公开文件副本（测试用的是 `tests/fixtures/site`）。
 
 ## 目录结构
 

@@ -69,3 +69,23 @@ def test_missing_listed_day_raises(tmp_path: Path) -> None:
     (data / "summary.json").write_text(json.dumps({"days": ["2026-12-08"], "cams": {}}))
     with pytest.raises(FetchError):
         load_week(source(tmp_path), load_summary(source(tmp_path)), "d7-301", Week(2026, 50))
+
+
+def test_connection_drop_while_reading_cameras_falls_back(monkeypatch: pytest.MonkeyPatch) -> None:
+    import http.client
+
+    from traffic_insights.fetch import HttpSource
+
+    def boom(*a: object, **k: object) -> object:
+        raise http.client.RemoteDisconnected("closed")
+
+    monkeypatch.setattr("urllib.request.urlopen", boom)
+    with pytest.raises(FetchError):
+        HttpSource().get_json(CAMERAS)
+    assert load_cameras(HttpSource()) == {}
+
+    def reset(*a: object, **k: object) -> object:
+        raise ConnectionResetError("reset")
+
+    monkeypatch.setattr("urllib.request.urlopen", reset)
+    assert load_cameras(HttpSource()) == {}

@@ -1,5 +1,6 @@
 """Reading Traffic Watch's published records and Lens's camera list."""
 
+import http.client
 import json
 import logging
 import urllib.error
@@ -33,7 +34,7 @@ class HttpSource:
         try:
             with urllib.request.urlopen(req, timeout=self.timeout) as resp:
                 return json.load(resp)
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
+        except (OSError, http.client.HTTPException, json.JSONDecodeError) as e:  # URLError is an OSError
             raise FetchError(f"{url}: {e}") from e
 
 

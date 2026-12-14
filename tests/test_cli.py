@@ -60,3 +60,12 @@ def test_missing_day_file_writes_nothing(tmp_path: Path) -> None:
 def test_bad_week_label(tmp_path: Path) -> None:
     with pytest.raises(SystemExit):
         run("build", "--data", str(tmp_path), "--week", "2026-50")
+
+
+def test_last_also_rebuilds_the_two_weeks_before(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    # records that arrive after a week was built still reach its report on the next weekly run
+    assert run("build", "--data", str(tmp_path), "--last") == 0
+    out = capsys.readouterr().out
+    assert "d7-301 2026-W50: written" in out
+    assert "d7-301 2026-W49: written" in out
+    assert "d7-301 2026-W48: no records" in out
