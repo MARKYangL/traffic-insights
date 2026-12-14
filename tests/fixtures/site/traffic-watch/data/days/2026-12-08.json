@@ -1,0 +1,137 @@
+[
+ {
+  "t": "2026-12-08T01:17:00.000Z",
+  "cam": "d7-301",
+  "postedMph": 65,
+  "thresholdMph": 75,
+  "status": "ok",
+  "reason": null,
+  "seconds": 180,
+  "tracks": 130,
+  "vehicles": 88,
+  "speedMph": {
+   "p10": 39.0,
+   "p50": 45.0,
+   "p90": 52.0,
+   "mean": 45.0
+  },
+  "speeding": 1,
+  "towards": 0,
+  "away": 88,
+  "flags": [],
+  "detector": "nn",
+  "calibration": "registry"
+ },
+ {
+  "t": "2026-12-08T06:17:00.000Z",
+  "cam": "d7-301",
+  "postedMph": 65,
+  "thresholdMph": 75,
+  "status": "ok",
+  "reason": null,
+  "seconds": 180,
+  "tracks": 40,
+  "vehicles": 88,
+  "speedMph": {
+   "p10": 56.0,
+   "p50": 62.0,
+   "p90": 69.0,
+   "mean": 62.0
+  },
+  "speeding": 1,
+  "towards": 0,
+  "away": 88,
+  "flags": [],
+  "detector": "nn",
+  "calibration": "registry"
+ },
+ {
+  "t": "2026-12-08T07:17:00.000Z",
+  "cam": "d7-301",
+  "postedMph": 65,
+  "thresholdMph": 75,
+  "status": "ok",
+  "reason": null,
+  "seconds": 180,
+  "tracks": 90,
+  "vehicles": 88,
+  "speedMph": {
+   "p10": 14.0,
+   "p50": 20.0,
+   "p90": 27.0,
+   "mean": 20.0
+  },
+  "speeding": 1,
+  "towards": 0,
+  "away": 88,
+  "flags": [
+   "implausible"
+  ],
+  "detector": "nn",
+  "calibration": "registry"
+ },
+ {
+  "t": "2026-12-08T11:17:00.000Z",
+  "cam": "d7-301",
+  "postedMph": 65,
+  "thresholdMph": 75,
+  "status": "skipped",
+  "reason": "moved",
+  "seconds": 0,
+  "tracks": 0,
+  "vehicles": 0,
+  "speedMph": null,
+  "speeding": 0,
+  "towards": 0,
+  "away": 0,
+  "flags": [],
+  "detector": null,
+  "calibration": null
+ },
+ {
+  "t": "2026-12-08T15:17:00.000Z",
+  "cam": "d7-301",
+  "postedMph": 65,
+  "thresholdMph": 75,
+  "status": "ok",
+  "reason": null,
+  "seconds": 180,
+  "tracks": 110,
+  "vehicles": 88,
+  "speedMph": {
+   "p10": 45.0,
+   "p50": 51.0,
+   "p90": 58.0,
+   "mean": 51.0
+  },
+  "speeding": 1,
+  "towards": 0,
+  "away": 88,
+  "flags": [],
+  "detector": "nn",
+  "calibration": "registry"
+ },
+ {
+  "t": "2026-12-08T16:17:00.000Z",
+  "cam": "d7-301",
+  "postedMph": 65,
+  "thresholdMph": 75,
+  "status": "ok",
+  "reason": null,
+  "seconds": 180,
+  "tracks": 120,
+  "vehicles": 88,
+  "speedMph": {
+   "p10": 47.0,
+   "p50": 53.0,
+   "p90": 60.0,
+   "mean": 53.0
+  },
+  "speeding": 1,
+  "towards": 0,
+  "away": 88,
+  "flags": [],
+  "detector": "nn",
+  "calibration": "registry"
+ }
+]

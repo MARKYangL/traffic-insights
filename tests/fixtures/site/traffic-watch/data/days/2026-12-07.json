@@ -1,0 +1,89 @@
+[
+ {
+  "t": "2026-12-07T04:00:00.000Z",
+  "cam": "d7-301",
+  "postedMph": 65,
+  "thresholdMph": 75,
+  "status": "ok",
+  "reason": null,
+  "seconds": 180,
+  "tracks": 90,
+  "vehicles": 88,
+  "speedMph": {
+   "p10": 93.0,
+   "p50": 99.0,
+   "p90": 106.0,
+   "mean": 99.0
+  },
+  "speeding": 1,
+  "towards": 0,
+  "away": 88,
+  "flags": [],
+  "detector": "nn",
+  "calibration": "registry"
+ },
+ {
+  "t": "2026-12-07T11:17:00.000Z",
+  "cam": "d7-301",
+  "postedMph": 65,
+  "thresholdMph": 75,
+  "status": "skipped",
+  "reason": "moved",
+  "seconds": 0,
+  "tracks": 0,
+  "vehicles": 0,
+  "speedMph": null,
+  "speeding": 0,
+  "towards": 0,
+  "away": 0,
+  "flags": [],
+  "detector": null,
+  "calibration": null
+ },
+ {
+  "t": "2026-12-07T15:17:00.000Z",
+  "cam": "d7-301",
+  "postedMph": 65,
+  "thresholdMph": 75,
+  "status": "ok",
+  "reason": null,
+  "seconds": 180,
+  "tracks": 110,
+  "vehicles": 88,
+  "speedMph": {
+   "p10": 44.0,
+   "p50": 50.0,
+   "p90": 57.0,
+   "mean": 50.0
+  },
+  "speeding": 1,
+  "towards": 0,
+  "away": 88,
+  "flags": [],
+  "detector": "nn",
+  "calibration": "registry"
+ },
+ {
+  "t": "2026-12-07T16:17:00.000Z",
+  "cam": "d7-301",
+  "postedMph": 65,
+  "thresholdMph": 75,
+  "status": "ok",
+  "reason": null,
+  "seconds": 180,
+  "tracks": 120,
+  "vehicles": 88,
+  "speedMph": {
+   "p10": 46.0,
+   "p50": 52.0,
+   "p90": 59.0,
+   "mean": 52.0
+  },
+  "speeding": 1,
+  "towards": 0,
+  "away": 88,
+  "flags": [],
+  "detector": "nn",
+  "calibration": "registry"
+ }
+]

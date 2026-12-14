@@ -1,0 +1,12 @@
+{
+ "cameras": [
+  {
+   "id": "d7-301",
+   "name": "I-105 at Sepulveda Blvd",
+   "route": "I-105",
+   "direction": "West",
+   "postedMph": 65,
+   "stream": null
+  }
+ ]
+}
