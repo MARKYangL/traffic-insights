@@ -1,0 +1,357 @@
+{
+ "schemaVersion": 1,
+ "week": "2026-W50",
+ "from": "2026-12-07",
+ "to": "2026-12-13",
+ "generatedAt": "2026-12-14T23:21:17Z",
+ "inputHash": "f696222e3a12a901f68c639ecfdde0eb3ddcec376541700e904f8d517b926b98",
+ "source": {
+  "engineVersion": "f40817600a791557451f4ebd72cfc6ed45807ea2",
+  "summaryUpdated": "2026-12-14T22:45:00.000Z"
+ },
+ "camera": {
+  "id": "d7-301",
+  "name": "I-105 at Sepulveda Blvd",
+  "route": "I-105",
+  "direction": "West",
+  "postedMph": 65
+ },
+ "thin": true,
+ "coverage": {
+  "windows": 14,
+  "measured": 8,
+  "availability": 0.571,
+  "skips": {
+   "stream": 3,
+   "moved": 3,
+   "error": 0,
+   "calibrating": 0
+  },
+  "detectors": {
+   "nn": 6,
+   "classic": 2
+  },
+  "calibrations": {
+   "registry": 8,
+   "auto": 0
+  }
+ },
+ "typical": {
+  "value": 59.1,
+  "windows": 8
+ },
+ "volume": {
+  "value": 1650,
+  "windows": 8
+ },
+ "weekdayWeekend": {
+  "weekday": {
+   "value": 56.9,
+   "windows": 6
+  },
+  "weekend": {
+   "value": null,
+   "windows": 2
+  },
+  "note": null
+ },
+ "byHour": [
+  {
+   "hour": 0,
+   "speed": {
+    "value": null,
+    "windows": 0
+   },
+   "volume": {
+    "value": null,
+    "windows": 0
+   }
+  },
+  {
+   "hour": 1,
+   "speed": {
+    "value": null,
+    "windows": 0
+   },
+   "volume": {
+    "value": null,
+    "windows": 0
+   }
+  },
+  {
+   "hour": 2,
+   "speed": {
+    "value": null,
+    "windows": 0
+   },
+   "volume": {
+    "value": null,
+    "windows": 0
+   }
+  },
+  {
+   "hour": 3,
+   "speed": {
+    "value": null,
+    "windows": 0
+   },
+   "volume": {
+    "value": null,
+    "windows": 0
+   }
+  },
+  {
+   "hour": 4,
+   "speed": {
+    "value": null,
+    "windows": 1
+   },
+   "volume": {
+    "value": null,
+    "windows": 1
+   }
+  },
+  {
+   "hour": 5,
+   "speed": {
+    "value": null,
+    "windows": 0
+   },
+   "volume": {
+    "value": null,
+    "windows": 0
+   }
+  },
+  {
+   "hour": 6,
+   "speed": {
+    "value": null,
+    "windows": 1
+   },
+   "volume": {
+    "value": null,
+    "windows": 1
+   }
+  },
+  {
+   "hour": 7,
+   "speed": {
+    "value": null,
+    "windows": 0
+   },
+   "volume": {
+    "value": null,
+    "windows": 0
+   }
+  },
+  {
+   "hour": 8,
+   "speed": {
+    "value": null,
+    "windows": 0
+   },
+   "volume": {
+    "value": null,
+    "windows": 0
+   }
+  },
+  {
+   "hour": 9,
+   "speed": {
+    "value": null,
+    "windows": 0
+   },
+   "volume": {
+    "value": null,
+    "windows": 0
+   }
+  },
+  {
+   "hour": 10,
+   "speed": {
+    "value": null,
+    "windows": 0
+   },
+   "volume": {
+    "value": null,
+    "windows": 0
+   }
+  },
+  {
+   "hour": 11,
+   "speed": {
+    "value": null,
+    "windows": 0
+   },
+   "volume": {
+    "value": null,
+    "windows": 0
+   }
+  },
+  {
+   "hour": 12,
+   "speed": {
+    "value": null,
+    "windows": 0
+   },
+   "volume": {
+    "value": null,
+    "windows": 0
+   }
+  },
+  {
+   "hour": 13,
+   "speed": {
+    "value": null,
+    "windows": 0
+   },
+   "volume": {
+    "value": null,
+    "windows": 0
+   }
+  },
+  {
+   "hour": 14,
+   "speed": {
+    "value": null,
+    "windows": 2
+   },
+   "volume": {
+    "value": null,
+    "windows": 2
+   }
+  },
+  {
+   "hour": 15,
+   "speed": {
+    "value": null,
+    "windows": 1
+   },
+   "volume": {
+    "value": null,
+    "windows": 1
+   }
+  },
+  {
+   "hour": 16,
+   "speed": {
+    "value": null,
+    "windows": 0
+   },
+   "volume": {
+    "value": null,
+    "windows": 0
+   }
+  },
+  {
+   "hour": 17,
+   "speed": {
+    "value": null,
+    "windows": 2
+   },
+   "volume": {
+    "value": null,
+    "windows": 2
+   }
+  },
+  {
+   "hour": 18,
+   "speed": {
+    "value": null,
+    "windows": 1
+   },
+   "volume": {
+    "value": null,
+    "windows": 1
+   }
+  },
+  {
+   "hour": 19,
+   "speed": {
+    "value": null,
+    "windows": 0
+   },
+   "volume": {
+    "value": null,
+    "windows": 0
+   }
+  },
+  {
+   "hour": 20,
+   "speed": {
+    "value": null,
+    "windows": 0
+   },
+   "volume": {
+    "value": null,
+    "windows": 0
+   }
+  },
+  {
+   "hour": 21,
+   "speed": {
+    "value": null,
+    "windows": 0
+   },
+   "volume": {
+    "value": null,
+    "windows": 0
+   }
+  },
+  {
+   "hour": 22,
+   "speed": {
+    "value": null,
+    "windows": 0
+   },
+   "volume": {
+    "value": null,
+    "windows": 0
+   }
+  },
+  {
+   "hour": 23,
+   "speed": {
+    "value": null,
+    "windows": 0
+   },
+   "volume": {
+    "value": null,
+    "windows": 0
+   }
+  }
+ ],
+ "busiestHour": null,
+ "slowestHour": null,
+ "weekOverWeek": {
+  "status": "no-previous",
+  "speedChange": null,
+  "volumeChange": null
+ },
+ "speeding": {
+  "share": 0.002,
+  "vehicles": 532,
+  "windows": 8
+ },
+ "slowestWindows": [
+  {
+   "t": "2026-12-09T02:43:00Z",
+   "local": "Tue 18:43",
+   "p50": 50.2
+  },
+  {
+   "t": "2026-12-09T01:31:00Z",
+   "local": "Tue 17:31",
+   "p50": 53.9
+  },
+  {
+   "t": "2026-12-10T23:12:00Z",
+   "local": "Thu 15:12",
+   "p50": 54.8
+  }
+ ],
+ "detectorsTrusted": [
+  "classic",
+  "nn"
+ ]
+}

@@ -1,0 +1,13 @@
+[
+ {
+  "camera": "d7-301",
+  "name": "I-105 at Sepulveda Blvd",
+  "week": "2026-W50",
+  "from": "2026-12-07",
+  "to": "2026-12-13",
+  "typical": 59.1,
+  "availability": 0.571,
+  "thin": true,
+  "path": "reports/d7-301/2026-W50.json"
+ }
+]
