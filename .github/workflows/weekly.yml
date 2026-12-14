@@ -1,0 +1,78 @@
+# Every Monday after the Pacific Sunday has ended (10:23 UTC is 02:23 PST / 03:23 PDT): build last week's
+# reports, keep them on the data branch (its history is the archive), and publish the site to GitHub Pages.
+name: weekly
+
+on:
+  schedule:
+    - cron: "23 10 * * 1"
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: Build every complete week the data covers
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install .
+      - name: data branch in ./data
+        run: |
+          if git ls-remote --exit-code --heads origin data >/dev/null; then
+            git fetch --depth=1 origin data:data
+            git worktree add data data
+          else
+            git worktree add --orphan -b data data
+          fi
+      - name: build reports
+        env:
+          BACKFILL: ${{ inputs.backfill }}
+        run: |
+          if [ "$BACKFILL" = "true" ] || [ ! -f data/reports/index.json ]; then
+            python -m traffic_insights build --data data --backfill
+          else
+            python -m traffic_insights build --data data --last
+          fi
+      - name: commit to data
+        working-directory: data
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing new to commit"
+          else
+            git -c user.name=MARKYangL -c user.email=90874019+MARKYangL@users.noreply.github.com \
+              commit -m "reports: $(date -u +%Y-%m-%d)"
+            git push origin data
+          fi
+      - run: python -m traffic_insights site --data data --out _site
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
