@@ -3,8 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}Traffic Insights{% endblock %}</title>
+<title>{% block title %}Traffic Insights · weekly freeway traffic reports{% endblock %}</title>
+<meta name="description" content="{% block description %}Weekly freeway traffic reports, computed from the measurements Traffic Watch publishes every hour.{% endblock %}">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23007AFF'/%3E%3Crect x='22' y='52' width='15' height='26' rx='4' fill='white'/%3E%3Crect x='42.5' y='37' width='15' height='41' rx='4' fill='white'/%3E%3Crect x='63' y='22' width='15' height='56' rx='4' fill='white'/%3E%3C/svg%3E">
+<link rel="canonical" href="{{ site_url }}{% block path %}{% endblock %}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ site_url }}{{ self.path() }}">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:image" content="{{ site_url }}og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Traffic Insights: a weekly report with typical speed, volume and the share over the speeding threshold">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root { --bg: #F2F2F7; --card: #fff; --fg: #000; --muted: rgba(60,60,67,.78); --line: rgba(60,60,67,.2); --accent: #0066CC; }
 @media (prefers-color-scheme: dark) { :root { --bg: #000; --card: #1C1C1E; --fg: #fff; --muted: rgba(235,235,245,.65); --line: rgba(84,84,88,.65); --accent: #409CFF; } }
@@ -26,7 +40,7 @@ h2 { font-size: 19px; margin: 0 0 8px; }
 .big { font-size: 28px; font-weight: 700; letter-spacing: -.01em; }
 .muted, small { color: var(--muted); }
 .notice { background: rgba(255,149,0,.14); border-radius: 12px; padding: 10px 14px; margin-top: 14px; }
-.badge { font-size: 12px; background: rgba(255,149,0,.18); border-radius: 99px; padding: 1px 8px; margin-left: 6px; }
+.badge { font-size: 12px; background: rgba(255,149,0,.18); border-radius: 99px; padding: 1px 8px; margin-left: 6px; white-space: nowrap; }
 a { color: var(--accent); }
 ul.plain { list-style: none; }
 ul.plain li { padding: 10px 0; border-top: .5px solid var(--line); }

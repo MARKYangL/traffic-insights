@@ -54,7 +54,7 @@ python -m traffic_insights site --data out --out _site     # the web pages
 | `src/traffic_insights/stats.py` | The weekly report (pandas) |
 | `src/traffic_insights/store.py` | Reports on disk and the index |
 | `src/traffic_insights/charts.py` | Charts by hour of day (matplotlib, SVG) |
-| `src/traffic_insights/site.py`, `templates/` | The bilingual pages (Jinja2) |
+| `src/traffic_insights/site.py`, `templates/`, `static/` | The bilingual pages (Jinja2), each with a description, a canonical address and a share preview; `static/og.png` is the preview's picture |
 | `src/traffic_insights/cli.py` | `build` and `site` commands |
 | `tests/` | pytest, with a small copy of the published files in `tests/fixtures/site` |
 | `.github/workflows/` | `ci` (lint, types, tests) and `weekly` (build and deploy) |

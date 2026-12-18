@@ -1,5 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ name }} · {{ r.week }} · Traffic Insights{% endblock %}
+{% block description %}Weekly traffic report for {{ name }}, {{ r["from"] }} to {{ r.to }}: typical speed, volume, the share over the speeding threshold, and the busiest and slowest hours.{% endblock %}
+{% block path %}{{ r.camera.id }}/{{ r.week }}/{% endblock %}
 {% block main %}
 <p><a href="{{ root }}">← {{ t("all_weeks") }}</a></p>
 <h1>{{ name }}</h1>

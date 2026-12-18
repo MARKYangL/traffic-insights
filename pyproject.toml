@@ -18,7 +18,7 @@ dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.11", "pandas-stubs"]
 where = ["src"]
 
 [tool.setuptools.package-data]
-traffic_insights = ["templates/*", "py.typed"]
+traffic_insights = ["templates/*", "static/*", "py.typed"]
 
 [tool.ruff]
 line-length = 120

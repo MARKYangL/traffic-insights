@@ -54,7 +54,7 @@ python -m traffic_insights site --data out --out _site     # 生成网页
 | `src/traffic_insights/stats.py` | 每周报告的统计（pandas） |
 | `src/traffic_insights/store.py` | 报告的存储和索引 |
 | `src/traffic_insights/charts.py` | 按小时的图表（matplotlib，SVG） |
-| `src/traffic_insights/site.py`、`templates/` | 中英文网页（Jinja2） |
+| `src/traffic_insights/site.py`、`templates/`、`static/` | 中英文网页（Jinja2），每页都有描述、规范地址和分享预览；`static/og.png` 是预览用的图片 |
 | `src/traffic_insights/cli.py` | `build` 和 `site` 命令 |
 | `tests/` | pytest 测试；`tests/fixtures/site` 是一小份公开文件的副本 |
 | `.github/workflows/` | `ci`（代码检查、类型检查、测试）和 `weekly`（生成并部署） |

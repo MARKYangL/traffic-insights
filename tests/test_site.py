@@ -135,3 +135,30 @@ def test_speeding_with_too_few_windows_says_not_enough(built: tuple[Path, Path],
     path.write_text(json.dumps(r))
     render_site(copy, tmp_path / "out")
     assert "Not enough data (2 windows)" in page(tmp_path / "out", "d7-301", "2026-W50")
+
+
+def test_pages_carry_a_description_an_icon_and_a_share_preview(built: tuple[Path, Path]) -> None:
+    _, out = built
+    index, report = (out / "index.html").read_text(), page(out, "d7-301", "2026-W50")
+    for html in (index, report):
+        assert html.count('<meta name="theme-color"') == 2
+        assert '<link rel="icon" href="data:image/svg+xml,' in html
+        assert '<meta property="og:image" content="https://markyangl.github.io/traffic-insights/og.png">' in html
+        assert '<meta name="twitter:card" content="summary_large_image">' in html
+    assert '<meta name="description" content="Weekly freeway traffic reports' in index
+    assert '<link rel="canonical" href="https://markyangl.github.io/traffic-insights/">' in index
+    assert '<meta property="og:title" content="Traffic Insights · weekly freeway traffic reports">' in index
+    # a report describes itself, and points at its own address
+    assert (
+        '<meta name="description" content="Weekly traffic report for I-105 at Sepulveda Blvd, 2026-12-07 to' in report
+    )
+    assert '<link rel="canonical" href="https://markyangl.github.io/traffic-insights/d7-301/2026-W50/">' in report
+    assert '<meta property="og:title" content="I-105 at Sepulveda Blvd · 2026-W50 · Traffic Insights">' in report
+    # the picture the preview points at is published with the site
+    assert (out / "og.png").read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
+
+
+def test_the_few_data_badge_stays_on_one_line(built: tuple[Path, Path]) -> None:
+    _, out = built
+    rule = re.search(r"\.badge \{[^}]*\}", (out / "index.html").read_text())
+    assert rule and "white-space: nowrap" in rule.group(0)

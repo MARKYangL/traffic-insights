@@ -19,6 +19,7 @@ I18N: dict[str, dict[str, str]] = json.loads(
     resources.files("traffic_insights").joinpath("templates/i18n.json").read_text(encoding="utf-8")
 )
 LANGS = (("en", "en"), ("zh", "zh-CN"))
+SITE_URL = "https://markyangl.github.io/traffic-insights/"  # where the pages are published: canonical links, previews
 
 
 def t(key: str, **kw: Any) -> Markup:
@@ -72,6 +73,7 @@ def environment() -> Environment:
         keep_trailing_newline=True,
     )
     env.globals.update(t=t, num=num, pct=pct, signed=signed, hour=hour, speed=speed, volume=volume, when=when)
+    env.globals.update(site_url=SITE_URL)
     return env
 
 
@@ -104,3 +106,5 @@ def render_site(data: Path, out: Path) -> None:
 
     if (data / "reports").exists():
         shutil.copytree(data / "reports", out / "reports")
+    # the picture a shared link shows
+    (out / "og.png").write_bytes((resources.files("traffic_insights") / "static" / "og.png").read_bytes())
